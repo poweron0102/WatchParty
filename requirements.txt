@@ -4,6 +4,7 @@ python-socketio
 python-multipart
 requests
 httpx
+curl-cffi
 aiofiles
 cinemagoer
 beautifulsoup4

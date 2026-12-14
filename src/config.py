@@ -79,6 +79,42 @@ def persist_remote_host_admin(enabled: bool) -> None:
         config["allow_remote_host_admin"] = bool(enabled)
         ALLOW_REMOTE_HOST_ADMIN = bool(enabled)
 
+
+def persist_source_option(source_id: str, option_key: str, value) -> bool:
+    """Persist a single source option in save.json without disturbing unrelated settings."""
+    with _save_lock:
+        path = Path(SAVE_FILE)
+        if not path.exists():
+            return False
+        try:
+            current = json.loads(path.read_text(encoding="utf-8"))
+            if not isinstance(current, dict) or not isinstance(current.get("sources"), list):
+                return False
+            updated = False
+            for entry in current["sources"]:
+                if isinstance(entry, dict) and entry.get("id") == source_id and isinstance(entry.get("options"), dict):
+                    if value is None:
+                        entry["options"].pop(option_key, None)
+                    else:
+                        entry["options"][option_key] = value
+                    updated = True
+                    break
+            if not updated:
+                return False
+            temporary = path.with_name(f".{path.name}.tmp")
+            temporary.write_text(json.dumps(current, ensure_ascii=False, indent=4) + "\n", encoding="utf-8")
+            os.replace(temporary, path)
+        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            raise RuntimeError(f"não foi possível persistir {SAVE_FILE}: {exc}") from exc
+        for entry in config.get("sources", []):
+            if isinstance(entry, dict) and entry.get("id") == source_id and isinstance(entry.get("options"), dict):
+                if value is None:
+                    entry["options"].pop(option_key, None)
+                else:
+                    entry["options"][option_key] = value
+                break
+        return True
+
 TURN_HOST = os.getenv("TURN_HOST", "").strip()
 TURN_REALM = os.getenv("TURN_REALM", TURN_HOST or "watchparty").strip()
 TURN_SECRET = os.getenv("TURN_SECRET", "").strip()
