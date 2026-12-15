@@ -50,3 +50,6 @@ dist/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Server logs
+/logs/

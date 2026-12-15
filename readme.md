@@ -49,6 +49,14 @@ identidade equivalente da faixa, também vale para os próximos episódios. Se a
 faixa lembrada desaparecer ou houver ambiguidade, o player mantém as legendas
 desligadas e avisa. Escolher “Desativado” também é lembrado.
 
+### Logs
+
+O servidor registra no terminal (nível `INFO`) e em `logs/watchparty.log` (nível `DEBUG`,
+rotativo: 5 arquivos de 10 MB), sempre com horário. O arquivo inclui cada segmento baixado,
+então use-o para investigar falhas: `grep -E "WARNING|ERROR" logs/watchparty.log`.
+Ajuste com `WATCHPARTY_LOG_LEVEL`, `WATCHPARTY_LOG_FILE` (vazio desativa o arquivo) e
+`WATCHPARTY_LOG_FILE_LEVEL`.
+
 Vídeos aceitos: MP4, MKV, WebM e AVI. Sidecars ficam junto ao vídeo nas convenções `.subs/<nome>.<idioma>.vtt` e `.dubs/<nome>.<idioma>.mp3|aac|ogg`. Imagens usam `.previews/<nome>_poster.png`, `.previews/<nome>_thumbnail.png`, `.previews/poster.png` e `.previews/thumbnail.png`; os nomes antigos com `banner.png` continuam aceitos para compatibilidade.
 
 ## Docker e TURN
