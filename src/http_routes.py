@@ -170,6 +170,11 @@ async def get_party():
     return FileResponse(os.path.join(FILES_DIR, "party.html"))
 
 
+@app.get("/tv")
+async def get_tv():
+    return FileResponse(os.path.join(FILES_DIR, "tv.html"))
+
+
 @app.get("/host")
 @app.get("/host.html")
 async def get_host_page(request: Request):

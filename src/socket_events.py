@@ -94,6 +94,15 @@ async def _stop_active_screen_share(reset_video=True):
     await sio.emit("screen_share_stopped", {"session_id": session_id})
 
 
+async def _send_playback_state(sid):
+    await sio.emit("sync_state", {
+        "video": server_state["current_video"],
+        "time": server_state["current_time"],
+        "paused": server_state["is_paused"],
+        "session_id": None
+    }, to=sid)
+
+
 @sio.event
 async def connect(sid, environ):
     print(f"Cliente conectado: {sid}")
@@ -126,12 +135,21 @@ async def join_room(sid, data):
             }, to=host_sid)
         return
 
-    await sio.emit("sync_state", {
-        "video": server_state["current_video"],
-        "time": server_state["current_time"],
-        "paused": server_state["is_paused"],
-        "session_id": None
-    }, to=sid)
+    await _send_playback_state(sid)
+
+
+@sio.event
+async def join_display(sid, data=None):
+    """A TV at /tv: follows the room without being a user, so it is never host."""
+    if server_state.get("is_screen_sharing"):
+        await sio.emit("sync_event", {
+            "type": "set_video",
+            "video": SCREEN_SHARE_VIDEO_ID,
+            "session_id": server_state.get("screen_share_session_id")
+        }, to=sid)
+        return
+
+    await _send_playback_state(sid)
 
 
 @sio.event

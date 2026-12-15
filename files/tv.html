@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch Party TV</title>
+    <link rel="stylesheet" href="styles/tokens.css">
+    <link rel="stylesheet" href="vendor/shaka/controls.css">
+    <link rel="stylesheet" href="party.css">
+    <link rel="stylesheet" href="tv.css">
+    <link rel="icon" type="image/png" href="system_avatar.png">
+</head>
+<body>
+    <div id="video-container">
+        <video id="player" referrerpolicy="no-referrer"></video>
+    </div>
+
+    <div id="tv-status" role="status" hidden></div>
+
+    <div id="tv-start">
+        <h1>Watch Party</h1>
+        <button id="tv-start-button" disabled>Carregando…</button>
+        <p id="tv-start-hint">Aperte OK no controle para começar.</p>
+    </div>
+
+    <div id="tv-menu" role="dialog" aria-label="Opções de reprodução" hidden>
+        <div id="tv-menu-groups"></div>
+        <button id="tv-menu-close">Fechar</button>
+    </div>
+
+    <!-- Classic script: it must run even where the modules below do not parse. -->
+    <script>
+        setTimeout(function () {
+            if (window.watchPartyTvReady) return;
+            document.getElementById('tv-start-button').style.display = 'none';
+            document.getElementById('tv-start-hint').textContent =
+                'O app não carregou. Verifique a conexão e recarregue a página. Se continuar assim, o navegador desta TV pode ser antigo demais.';
+        }, 20000);
+    </script>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="vendor/shaka/shaka-player.ui.js"></script>
+    <script type="module" src="tv.js"></script>
+</body>
+</html>

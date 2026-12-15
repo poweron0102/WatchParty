@@ -27,6 +27,11 @@ O diretório deve existir e ser legível. IDs precisam ser únicos e podem conte
 
 3. Execute `python src/main.py` e abra `http://localhost:5467/host`.
 
+Para assistir em uma TV, abra `http://<endereço>:5467/tv` no navegador dela. A página mostra
+só o vídeo, sem login nem chat, acompanha o host e nunca assume o lugar dele. OK no controle
+(ou um clique) abre o menu de áudio, legenda e qualidade. A transmissão de tela do host não
+aparece na TV.
+
 O playback usa um manifesto MPEG-DASH local e Shaka Player 5.2.0 hospedado pelo próprio
 WatchParty. A origem `directory` gera segmentos por pipe e os guarda apenas em RAM,
 compartilhados entre os espectadores, sem escrever derivados no disco. Copia faixas

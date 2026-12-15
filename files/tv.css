@@ -1,0 +1,154 @@
+/* /tv: loaded after party.css, which brings the video, subtitle and
+ * notification rules. Sizes follow the viewport because TVs are read from
+ * far away and their browsers report very different resolutions. */
+
+body {
+    display: block;
+    background: #000;
+    font-family: system-ui, sans-serif;
+    font-size: clamp(16px, 2.2vw, 44px);
+}
+
+#tv-status[hidden],
+#tv-start[hidden],
+#tv-menu[hidden] {
+    display: none;
+}
+
+#video-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+body.tv-watching {
+    cursor: none;
+}
+
+#tv-start {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 5vw;
+    text-align: center;
+    background: var(--bg);
+}
+
+#tv-start h1 {
+    margin: 0 0 2rem;
+    font-size: 2em;
+}
+
+#tv-start-hint {
+    max-width: 30em;
+    color: var(--muted);
+}
+
+#tv-start-button,
+#tv-menu button {
+    border: 3px solid transparent;
+    border-radius: 0.4em;
+    background: var(--panel-raised);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+
+#tv-start-button {
+    padding: 0.7em 2em;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 700;
+}
+
+#tv-start-button:focus,
+#tv-menu button:focus {
+    border-color: #fff;
+    outline: none;
+}
+
+/* Centered when there is no picture; a corner label over the video. */
+#tv-status {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    max-width: 80vw;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: var(--muted);
+}
+
+#tv-status.over-video {
+    top: 4vh;
+    left: 4vw;
+    transform: none;
+    padding: 0.3em 0.8em;
+    border-radius: 0.4em;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    font-size: 0.8em;
+}
+
+#tv-menu {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1em 4vw 4vh;
+    background: rgba(15, 17, 21, 0.95);
+}
+
+#tv-menu-groups {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    min-height: 0;
+    margin-bottom: 1em;
+}
+
+.tv-menu-group {
+    flex: 1;
+    min-width: 0;
+    max-width: 30vw;
+    margin: 0 1vw;
+    overflow-y: auto;
+}
+
+.tv-menu-group h2 {
+    margin: 0 0 0.5em;
+    font-size: 0.9em;
+    color: var(--muted);
+}
+
+#tv-menu button {
+    padding: 0.4em 0.8em;
+    font-size: 0.8em;
+}
+
+.tv-menu-group button {
+    display: block;
+    width: 100%;
+    margin-bottom: 0.3em;
+    text-align: left;
+}
+
+#tv-menu button[aria-pressed="true"]::before {
+    content: "✓ ";
+}
+
+#tv-menu button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--on-accent);
+}
