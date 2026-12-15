@@ -97,6 +97,23 @@ class PlaybackTests(unittest.IsolatedAsyncioTestCase):
         await self.module.select(PlaybackSelection("source", "other"))
         with self.assertRaises(PlaybackExpired): await self.module.open(descriptor.playback_id, resource, ResourceRequest())
 
+    async def test_styled_subtitle_is_a_declared_resource_outside_the_manifest(self):
+        base = await self.origin.inspect("media")
+        styled = OriginRepresentation("sub-pt:vtt", 1, "wvtt", "text/vtt", "subtitle", (), styled_subtitle="subtitle.ass")
+        plain = OriginRepresentation("cc:vtt", 1, "wvtt", "text/vtt", "subtitle", ())
+        tracks = (*base.tracks, OriginTrack("sub-pt", "text", (styled,), "pt-BR"), OriginTrack("cc", "text", (plain,), "en-US"))
+        async def inspect(media_id): return replace(base, tracks=tracks)
+        self.origin.inspect = inspect
+        descriptor = await self.module.select(PlaybackSelection("source", "media"))
+        by_id = {track["id"]: track for track in descriptor.tracks}
+        self.assertEqual(by_id["cc"]["styled_subtitles"], {})
+        url = by_id["sub-pt"]["styled_subtitles"]["sub-pt:vtt"]
+        resource = url.rsplit("/", 1)[1]
+        self.assertEqual(self.module._active.resources[resource], SegmentDemand("sub-pt", "sub-pt:vtt", "subtitle.ass"))
+        self.assertNotIn(resource.encode(), self.module._active.manifest)
+        opened = await self.module.open(descriptor.playback_id, resource, ResourceRequest())
+        self.assertEqual(b"".join([chunk async for chunk in opened.chunks]), b"subtitle.ass")
+
     async def test_concurrent_selection_is_single_flight(self):
         first, second = await asyncio.gather(*(
             self.module.select(PlaybackSelection("source", "media")) for _ in range(2)))

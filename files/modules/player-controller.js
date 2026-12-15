@@ -1,4 +1,5 @@
 import { SubtitlePreferences } from './subtitle-preferences.js';
+import { StyledSubtitles } from './styled-subtitles.js';
 import { showNotification } from './notifications.js';
 
 export class PlayerController {
@@ -22,6 +23,7 @@ export class PlayerController {
         });
         this.subtitles = new SubtitlePreferences(this.engine, localStorage, message => showNotification(message, 'info'));
         this.overlay = new shaka.ui.Overlay(this.engine, video.parentElement, video);
+        this.styled = new StyledSubtitles(this.engine, video, track => this.subtitles.metadata(track));
         this.overlay.configure({ overflowMenuButtons: ['quality', 'language', 'captions', 'playback_rate', 'picture_in_picture'],
             textTrackLabelFormat: shaka.ui.Overlay.TrackLabelFormat.LABEL });
         this.engine.configure({ streaming: {
@@ -31,11 +33,12 @@ export class PlayerController {
     }
     async load(url, context = {}, startTime = null) {
         this.media.srcObject = null; await this.ready;
+        await this.styled.unload();
         const generation = this.subtitles.begin(context);
         await this.engine.load(url, startTime);
         await this.subtitles.loaded(generation);
     }
-    async unload() { this.subtitles.unload(); await this.ready; await this.engine.unload(); this.media.removeAttribute('src'); }
+    async unload() { this.subtitles.unload(); await this.styled.unload(); await this.ready; await this.engine.unload(); this.media.removeAttribute('src'); }
     get currentTime() { return this.media.currentTime; }
     set currentTime(value) { this.media.currentTime = value; }
     get paused() { return this.media.paused; }

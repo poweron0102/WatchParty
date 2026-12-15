@@ -49,6 +49,11 @@ identidade equivalente da faixa, também vale para os próximos episódios. Se a
 faixa lembrada desaparecer ou houver ambiguidade, o player mantém as legendas
 desligadas e avisa. Escolher “Desativado” também é lembrado.
 
+Legendas ASS/SSA (as da Crunchyroll, por exemplo) são desenhadas com libass via
+JASSUB, mantendo posição, fontes, cores e efeitos de placas e letreiros. Fontes
+que o arquivo pede e o navegador não oferece usam a fonte padrão do JASSUB. Se o
+renderizador falhar, o player mostra a cópia WebVTT da mesma faixa.
+
 ### Logs
 
 O servidor registra no terminal (nível `INFO`) e em `logs/watchparty.log` (nível `DEBUG`,

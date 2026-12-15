@@ -76,7 +76,8 @@ class PlaybackModule:
                 resources, urls = {}, {}
                 for track in presentation.tracks:
                     for rep in track.representations:
-                        for identity in (rep.initialization, *(segment.identity for segment in rep.segments)):
+                        styled = (rep.styled_subtitle,) if track.kind == "text" and rep.styled_subtitle else ()
+                        for identity in (rep.initialization, *(segment.identity for segment in rep.segments), *styled):
                             opaque = secrets.token_urlsafe(18)
                             resources[opaque] = SegmentDemand(track.id, rep.id, identity)
                             urls[(track.id, rep.id, identity)] = f'/playback/{playback_id}/asset/{opaque}'
@@ -87,7 +88,10 @@ class PlaybackModule:
                     tuple(dict(id=track.id, kind=track.kind, language=track.language,
                                label=track.label, audio_language=track.audio_language,
                                selection_key=track.selection_key,
-                               representation_ids=[rep.id for rep in track.representations])
+                               representation_ids=[rep.id for rep in track.representations],
+                               styled_subtitles={rep.id: urls[(track.id, rep.id, rep.styled_subtitle)]
+                                                 for rep in track.representations
+                                                 if track.kind == "text" and rep.styled_subtitle})
                           for track in presentation.tracks))
                 self._active = _Active(descriptor, selection, origin, presentation, manifest, resources)
                 return descriptor

@@ -73,6 +73,14 @@ Prioridade não faz parte da identidade de um segmento: o core compartilha o
 trabalho por origem/revisão, mídia, faixa, representação e segmento. Nenhum estado
 de uma origem deve ser compartilhado acidentalmente com outra origem.
 
+Uma representação de texto pode declarar `styled_subtitle`, a identidade de uma
+legenda ASS/SSA original. O manifesto continua apontando para o WebVTT em
+`initialization`; o core registra a identidade estilizada como mais um recurso,
+expõe sua URL em `styled_subtitles` (por representação) na faixa do descriptor e a
+pede ao plugin pelo mesmo `materialize`/`locate`, com `content_type`
+`text/x-ssa`. O player desenha esse arquivo com libass (JASSUB) e volta ao WebVTT
+se ele falhar.
+
 Os hooks assíncronos opcionais `release(media_id)` e `aclose()` encerram produtores
 ao trocar de seleção e ao desligar o servidor, respectivamente. Plugins antigos
 podem omiti-los. `release` pode preservar o cache; não deve apagar o arquivo original.

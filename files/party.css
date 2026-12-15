@@ -84,6 +84,13 @@ video {
     object-fit: contain;
 }
 
+/* libass (JASSUB) draws the ASS subtitle on a canvas over the video; Shaka's
+   WebVTT copy of the same track would duplicate it. Shaka sets the text
+   container's display inline, hence !important. */
+#video-container.watchparty-styled-subtitles .shaka-text-container {
+    display: none !important;
+}
+
 #host-panel-button:hover {
     background-color: var(--bg-tertiary);
 }

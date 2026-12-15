@@ -53,12 +53,15 @@ def run_case(body):
             source = source.replace("./notifications.js", "./notifications.mjs")
             source = source.replace("./screen-share.js", "./screen-share.mjs")
             source = source.replace("./subtitle-preferences.js", "./subtitle-preferences.mjs")
+            source = source.replace("./styled-subtitles.js", "./styled-subtitles.mjs")
             (folder / f'{name}.mjs').write_text(source, encoding='utf-8')
         (folder / 'notifications.mjs').write_text('export function showNotification() {}', encoding='utf-8')
         (folder / 'screen-share.mjs').write_text(
             "export const isScreenShareVideo = video => video === 'screen-share';", encoding='utf-8')
         (folder / 'subtitle-preferences.mjs').write_text(
             'export class SubtitlePreferences { begin() {} async loaded() {} unload() {} }', encoding='utf-8')
+        (folder / 'styled-subtitles.mjs').write_text(
+            'export class StyledSubtitles { async unload() {} }', encoding='utf-8')
         (folder / 'case.mjs').write_text(PRELUDE + textwrap.dedent(body), encoding='utf-8')
         result = subprocess.run([NODE, str(folder / 'case.mjs')], capture_output=True, text=True, timeout=10)
         if result.returncode:

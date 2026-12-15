@@ -33,6 +33,10 @@ class OriginRepresentation:
     segments: tuple[OriginSegment, ...]
     width: int | None = None
     height: int | None = None
+    # Text only: identity of the original styled subtitle (ASS/SSA). The
+    # manifest keeps the WebVTT `initialization` for players that cannot
+    # render it; the page draws this one with libass when it can.
+    styled_subtitle: str | None = None
 
 
 @dataclass(frozen=True)
